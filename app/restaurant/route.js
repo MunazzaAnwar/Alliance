@@ -9,8 +9,12 @@ export async function GET(request) {
   try {
     // TODO (SQL #1): SELECT name, category, address, closing_time
     // from the restaurants table where owner_id is this user.
-    const rows = []; // replace with: await sql`...`
-    return Response.json(rows[0] ?? null);
+    const rows = await sql`
+    select title, , ____, ____
+    from ____
+    where ____ = ${user.id}
+  `;
+      return Response.json(rows[0] ?? null);
   } catch (e) {
     return Response.json({ error: e.message }, { status: 500 });
   }
@@ -34,6 +38,16 @@ export async function POST(request) {
     // If this user already has a shop (owner_id is unique), UPDATE it instead:
     // look up "on conflict ... do update set" in PostgreSQL.
     // await sql`...`
+
+    await sql`
+  insert into restaurants (____, ____, ____, ____, ____)
+  values (${user.id}, ${name}, ${category}, ${address}, ${closing_time})
+  on conflict (____) do update set
+    name = excluded.____,
+    category = excluded.____,
+    address = excluded.____,
+    closing_time = excluded.____
+`;
     return Response.json({ ok: true });
   } catch (e) {
     return Response.json({ error: e.message }, { status: 500 });
